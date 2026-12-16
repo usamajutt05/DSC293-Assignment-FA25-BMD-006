@@ -1,0 +1,466 @@
+\n========================================================================\nSCENARIO 1: SUPERMARKET\n========================================================================
+A. DATA UNDERSTANDING & CLEANING
+Dimensions: (92, 10)
+Types:\n Date                  datetime64[ns]
+Customers                      int64
+Units_Sold                     int64
+Gross_Sales                    int64
+Discounts                      int64
+Product_Cost                   int64
+Operating_Expenses             int64
+Marketing_Expenses           float64
+Promotion                     object
+Payment_Method                object
+dtype: object
+Missing values:\n Date                  0
+Customers             0
+Units_Sold            0
+Gross_Sales           0
+Discounts             0
+Product_Cost          0
+Operating_Expenses    0
+Marketing_Expenses    2
+Promotion             0
+Payment_Method        0
+dtype: int64
+Category labels:
+  Promotion: [' yes ', 'No', 'Yes']
+  Payment_Method: ['Card', 'Cash', 'Mobile']
+Negative numeric values (review against domain rules):\n Series([], dtype: int64)
+Before/after records: 92 / 90
+Cleaning note: exact duplicates removed; missing values are reported, not silently imputed.
+B. FINANCIAL MEASURES | Worked row 1: {'Net_Revenue': 46555, 'Total_Cost': 47159.0, 'Profit': -604.0, 'Margin_%': -1.297390183653743, 'Spending_Per_Customer': 408.37719298245617}
+Required Pearson correlation matrix:\n                     Customers  Units_Sold  ...  Net_Revenue    Profit
+Customers            1.000000    0.672062  ...     0.550612  0.226906
+Units_Sold           0.672062    1.000000  ...     0.900405  0.474912
+Marketing_Expenses   0.447292    0.305412  ...     0.128894 -0.322172
+Net_Revenue          0.550612    0.900405  ...     1.000000  0.653461
+Profit               0.226906    0.474912  ...     0.653461  1.000000
+
+[5 rows x 5 columns]
+\nC. DESCRIPTIVE STATISTICS
+                       Profit
+count            8.800000e+01
+mean             8.236886e+03
+median           7.021000e+03
+mode            -1.881500e+04
+min             -1.881500e+04
+max              3.474500e+04
+range            5.356000e+04
+Q1               2.377500e+03
+Q3               1.367025e+04
+IQR              1.129275e+04
+sample_variance  9.161717e+07
+sample_SD        9.571686e+03
+P90              1.931030e+04
+skewness         3.328589e-01
+CV                        NaN
+\nD. EXPLORATORY VISUALIZATION
+Mean profit by promotion:\n Promotion
+ yes      3056.000000
+No       10207.633333
+Yes       4049.333333
+Name: Profit, dtype: float64
+\nE. ANOMALIES & RANKING
+Five-number summary: -18815.0 2377.5 7021.0 13670.25 34745.0
+1.5*IQR fences: -14561.625 30609.375 | outlier count: 3
+Top 3:\n          Date  Customers  Units_Sold  ...   Profit   Margin_%  Spending_Per_Customer
+76 2026-09-14        176         431  ...  34745.0  28.581888             690.698864
+52 2026-08-21        145         369  ...  29927.0  27.388873             753.565517
+80 2026-09-18        184         443  ...  29680.0  27.171774             593.646739
+
+[3 rows x 15 columns]
+Bottom 3:\n          Date  Customers  Units_Sold  ...   Profit   Margin_%  Spending_Per_Customer
+73 2026-09-11        136         214  ... -18815.0 -40.308068             343.220588
+36 2026-08-05        126         329  ... -16148.0 -21.693513             590.769841
+59 2026-08-28        149         288  ...  -8031.0 -14.627350             368.483221
+
+[3 rows x 15 columns]
+\nF. PROBABILITY & NORMALITY
+Empirical event probability: 0.18181818181818182
+Fitted normal estimate: 0.19474376935232468
+Empirical P90: 19310.3  | Normal-model P90: 20503.49532028677
+Skewness: 0.3328589069398291 (interpret with histogram and Q-Q plot; normal model is an approximation).
+\nG. CORRELATION & REGRESSION
+Pearson correlation:\n              Customers  Net_Revenue
+Customers     1.000000     0.550612
+Net_Revenue   0.550612     1.000000
+Model: Net_Revenue = -199.4305 + 513.4360*Customers
+R2: 0.303173600660399 | prediction at 160 : 81950.33010701941
+\nH. TIME SERIES: plot net revenue and trailing 7-day mean; latest mean is forecast.
+Next-day forecast: 62397.857142857145
+\nI. WHAT-IF: Operating expenses +15%.
+Original total profit: 724846.0 What-if: 570874.4500000001 Original aggregate margin: 10.111381347721979 What-if margin: 7.9635250323807325 Loss days: 16 What-if loss days: 21
+Recommendation: prioritize cost control while tracking promotion-level profit; customer growth matters only when incremental net revenue exceeds incremental costs.
+\n========================================================================\nSCENARIO 2: CAFETERIA\n========================================================================
+A. DATA UNDERSTANDING & CLEANING
+Dimensions: (92, 10)
+Types:\n Date                  datetime64[ns]
+Student_Customers              int64
+Staff_Customers                int64
+Meals_Prepared                 int64
+Meals_Sold                     int64
+Average_Meal_Price             int64
+Ingredient_Cost                int64
+Staff_Cost                     int64
+Utility_Cost                 float64
+Academic_Activity             object
+dtype: object
+Missing values:\n Date                  0
+Student_Customers     0
+Staff_Customers       0
+Meals_Prepared        0
+Meals_Sold            0
+Average_Meal_Price    0
+Ingredient_Cost       0
+Staff_Cost            0
+Utility_Cost          2
+Academic_Activity     0
+dtype: int64
+Category labels:
+  Academic_Activity: [' examination ', 'Event', 'Examination', 'Regular']
+Negative numeric values (review against domain rules):\n Series([], dtype: int64)
+Before/after records: 92 / 90
+Cleaning note: exact duplicates removed; missing values are reported, not silently imputed.
+B. FINANCIAL MEASURES | Worked row 1: {'Customers': 231, 'Revenue': 51612, 'Cost': 62563.0, 'Profit': -10951.0, 'Margin_%': -21.217933813841743, 'Waste_Rate_%': 26.08695652173913}
+Required Pearson correlation matrix:\n                 Customers  Meals_Prepared  Meals_Sold  Waste_Rate_%    Profit
+Customers        1.000000        0.859773    0.956469     -0.324014  0.584605
+Meals_Prepared   0.859773        1.000000    0.898071      0.099734  0.374713
+Meals_Sold       0.956469        0.898071    1.000000     -0.336803  0.634163
+Waste_Rate_%    -0.324014        0.099734   -0.336803      1.000000 -0.617466
+Profit           0.584605        0.374713    0.634163     -0.617466  1.000000
+\nC. DESCRIPTIVE STATISTICS
+                  Meals_Sold
+count              90.000000
+mean              194.266667
+median            191.500000
+mode              182.000000
+min                71.000000
+max               323.000000
+range             252.000000
+Q1                160.250000
+Q3                224.000000
+IQR                63.750000
+sample_variance  2218.512360
+sample_SD          47.101087
+P90               257.200000
+skewness            0.273663
+CV                  0.242456
+\nD. EXPLORATORY VISUALIZATION
+Mean waste and profit by activity:\n                    Waste_Rate_%       Profit
+Academic_Activity                           
+ examination          19.463087 -5875.000000
+Event                  6.491629  8796.166667
+Examination           16.386631 -5605.130435
+Regular               12.015336  1453.307692
+\nE. ANOMALIES & RANKING
+Five-number summary: 71 160.25 191.5 224.0 323
+1.5*IQR fences: 64.625 319.625 | outlier count: 1
+Top 3:\n          Date  Student_Customers  ...   Margin_%  Waste_Rate_%
+28 2026-08-10                275  ...  30.661621      7.183908
+47 2026-09-03                260  ...  25.761378      3.846154
+36 2026-08-19                280  ... -14.002856     10.574018
+
+[3 rows x 16 columns]
+Bottom 3:\n          Date  Student_Customers  ...   Margin_%  Waste_Rate_%
+67 2026-10-01                 59  ... -31.468131     11.250000
+21 2026-07-30                 85  ... -40.913823     30.000000
+4  2026-07-07                 89  ... -19.728814     23.870968
+
+[3 rows x 16 columns]
+\nF. PROBABILITY & NORMALITY
+Empirical event probability: 0.2777777777777778
+Fitted normal estimate: 0.29241520578241065
+Empirical P90: 257.2000000000001  | Normal-model P90: 254.62913794658937
+Skewness: 0.27366302944449816 (interpret with histogram and Q-Q plot; normal model is an approximation).
+\nG. CORRELATION & REGRESSION
+Pearson correlation:\n             Customers  Meals_Sold
+Customers    1.000000    0.956469
+Meals_Sold   0.956469    1.000000
+Model: Meals_Sold = 5.8469 + 0.9032*Customers
+R2: 0.9148329852758297 | prediction at 220 : 204.55323153723617
+\nH. TIME SERIES: 7-operating-day moving average (daily sample has no closed-day calendar).
+Next operating-day forecast: 175.28571428571428
+\nI. WHAT-IF: prepare 10% fewer meals, rounded; never below sold.
+Original total profit: 46333.0 What-if: 294111.4782934316 Original waste rate: 12.67605633802817 What-if waste rate: 5.302496885663218
+Recommendation: forecast separately for regular, exam and event days; prepare closer to expected demand.
+\n========================================================================\nSCENARIO 3: E-COMMERCE\n========================================================================
+A. DATA UNDERSTANDING & CLEANING
+Dimensions: (92, 11)
+Types:\n Date                   datetime64[ns]
+Website_Visitors                int64
+Orders_Received                 int64
+Orders_Returned                 int64
+Average_Order_Value             int64
+Advertising_Cost                int64
+Product_Cost                    int64
+Delivery_Cost                   int64
+Operating_Cost                float64
+Marketing_Platform             object
+Campaign                       object
+dtype: object
+Missing values:\n Date                   0
+Website_Visitors       0
+Orders_Received        0
+Orders_Returned        0
+Average_Order_Value    0
+Advertising_Cost       0
+Product_Cost           0
+Delivery_Cost          0
+Operating_Cost         2
+Marketing_Platform     0
+Campaign               0
+dtype: int64
+Category labels:
+  Marketing_Platform: [' tiktok ', 'Facebook', 'Instagram', 'TikTok']
+  Campaign: ['Promotional', 'Regular']
+Negative numeric values (review against domain rules):\n Series([], dtype: int64)
+Before/after records: 92 / 90
+Cleaning note: exact duplicates removed; missing values are reported, not silently imputed.
+B. FINANCIAL MEASURES | Worked row 1: {'Retained_Orders': 80, 'Net_Revenue': 219920, 'Cost': 177833.0, 'Profit': 42087.0, 'Margin_%': 19.137413604947252, 'Conversion_%': 2.812186139939739, 'Return_Rate_%': 4.761904761904762, 'Ad_Cost_Per_Retained': 105.6125}
+Required Pearson correlation matrix:\n                   Advertising_Cost  Website_Visitors  ...  Net_Revenue    Profit
+Advertising_Cost          1.000000          0.905299  ...     0.734453  0.570891
+Website_Visitors          0.905299          1.000000  ...     0.815187  0.665808
+Orders_Received           0.765829          0.836903  ...     0.948761  0.806212
+Net_Revenue               0.734453          0.815187  ...     1.000000  0.899645
+Profit                    0.570891          0.665808  ...     0.899645  1.000000
+
+[5 rows x 5 columns]
+\nC. DESCRIPTIVE STATISTICS
+                       Profit
+count            8.800000e+01
+mean             3.328399e+04
+median           2.832550e+04
+mode            -1.974400e+04
+min             -1.974400e+04
+max              1.097660e+05
+range            1.295100e+05
+Q1               1.495800e+04
+Q3               4.746850e+04
+IQR              3.251050e+04
+sample_variance  7.250382e+08
+sample_SD        2.692653e+04
+P90              7.449880e+04
+skewness         8.201059e-01
+CV                        NaN
+\nD. EXPLORATORY VISUALIZATION
+Platform averages:\n                           Profit  Ad_Cost_Per_Retained
+Marketing_Platform                                    
+ tiktok             52093.000000             47.346154
+Facebook            39158.689655             79.895585
+Instagram           28401.090909             80.529320
+TikTok              32162.400000             82.331872
+\nE. ANOMALIES & RANKING
+Five-number summary: -19744.0 14958.0 28325.5 47468.5 109766.0
+1.5*IQR fences: -33807.75 96234.25 | outlier count: 2
+Top 3:\n          Date  Website_Visitors  ...  Return_Rate_%  Ad_Cost_Per_Retained
+29 2026-07-30              4356  ...      12.107623             57.755102
+77 2026-09-15              3006  ...      10.389610             59.659420
+82 2026-09-20              3368  ...       8.000000             64.913043
+
+[3 rows x 19 columns]
+Bottom 3:\n          Date  Website_Visitors  ...  Return_Rate_%  Ad_Cost_Per_Retained
+63 2026-09-01              1529  ...      61.333333            135.034483
+42 2026-08-11              2223  ...      16.923077            103.759259
+15 2026-07-16              1378  ...      11.428571            113.548387
+
+[3 rows x 19 columns]
+\nF. PROBABILITY & NORMALITY
+Empirical event probability: 0.056818181818181816
+Fitted normal estimate: 0.10820999943804926
+Empirical P90: 74498.8  | Normal-model P90: 67791.72921496647
+Skewness: 0.8201058650647998 (interpret with histogram and Q-Q plot; normal model is an approximation).
+\nG. CORRELATION & REGRESSION
+Pearson correlation:\n                   Website_Visitors  Orders_Received
+Website_Visitors          1.000000         0.836903
+Orders_Received           0.836903         1.000000
+Model: Orders_Received = -5.1173 + 0.0413*Website_Visitors
+R2: 0.7004064665553533 | prediction at 2500 : 98.07522512297915
+\nH. TIME SERIES: retained-order revenue and trailing 7-day average.
+Next-day forecast: 186084.42857142858
+\nI. WHAT-IF: advertising cost +20%, all else unchanged.
+Original total profit: 2928991.0 What-if: 2823179.2 Original margin: 17.10553387621524 What-if margin: 16.487584784052338
+This scenario is arithmetic sensitivity, not causal ad effectiveness; orders are held fixed.
+Recommendation: compare retained-order profit and ad cost per retained order by platform before reallocating budget.
+\n========================================================================\nSCENARIO 4: STOCKS\n========================================================================
+A. DATA UNDERSTANDING & CLEANING
+Dimensions: (92, 11)
+Types:\n Date                   datetime64[ns]
+Bank_Stock_Open               float64
+Bank_Stock_Close              float64
+Bank_Stock_Volume               int64
+Tech_Stock_Open               float64
+Tech_Stock_Close              float64
+Tech_Stock_Volume             float64
+Energy_Stock_Open             float64
+Energy_Stock_Close            float64
+Energy_Stock_Volume             int64
+Market_Index                  float64
+dtype: object
+Missing values:\n Date                   0
+Bank_Stock_Open        0
+Bank_Stock_Close       0
+Bank_Stock_Volume      0
+Tech_Stock_Open        0
+Tech_Stock_Close       0
+Tech_Stock_Volume      2
+Energy_Stock_Open      0
+Energy_Stock_Close     0
+Energy_Stock_Volume    0
+Market_Index           0
+dtype: int64
+Category labels:
+Negative numeric values (review against domain rules):\n Series([], dtype: int64)
+Before/after records: 92 / 90
+Cleaning note: exact duplicates removed; missing values are reported, not silently imputed.
+B. FINANCIAL MEASURES | Return = 100*(current close / previous close - 1). First return remains missing.
+First worked return: [{'Bank_Stock_Close': 155.98, 'Bank_Return_%': nan}, {'Bank_Stock_Close': 157.82, 'Bank_Return_%': 1.1796384151814276}]
+\nC. DESCRIPTIVE STATISTICS
+                 count      mean    median  ...       P90  skewness  CV
+Bank_Return_%     89.0  0.331517  0.315829  ...  1.671392 -0.137459 NaN
+Tech_Return_%     89.0 -0.229650 -0.187477  ...  3.027752 -0.660943 NaN
+Energy_Return_%   89.0  0.340444  0.213787  ...  2.584272  0.310405 NaN
+
+[3 rows x 15 columns]
+\nD. DISTRIBUTION VISUALS
+\nE. ANOMALIES & RANKING: Tech return
+\nE. ANOMALIES & RANKING
+Five-number summary: -9.00871099349433 -1.4317729083665243 -0.18747656542932312 1.5627199774743028 3.918476282906691
+1.5*IQR fences: -5.923512237127765 6.054459306235543 | outlier count: 2
+Top 3:\n          Date  Bank_Stock_Open  ...  Energy_Return_%  Market_Index_Return_%
+42 2026-08-27           166.33  ...         0.846106               0.940560
+26 2026-08-06           163.72  ...         4.680542               0.324756
+17 2026-07-24           155.36  ...        -0.028580               2.436657
+
+[3 rows x 15 columns]
+Bottom 3:\n          Date  Bank_Stock_Open  ...  Energy_Return_%  Market_Index_Return_%
+48 2026-09-04           173.47  ...         0.168941               0.750527
+27 2026-08-07           163.93  ...        -3.555305              -1.690521
+77 2026-10-15           200.61  ...         1.181962              -0.276059
+
+[3 rows x 15 columns]
+\nF. PROBABILITY & NORMALITY
+Empirical event probability: 0.21348314606741572
+Fitted normal estimate: 0.23100598565621283
+Empirical P90: 3.0277518103976897  | Normal-model P90: 2.854888753388851
+Skewness: -0.6609426313085129 (interpret with histogram and Q-Q plot; normal model is an approximation).
+\nG. CORRELATION & REGRESSION
+                       Bank_Return_%  ...  Market_Index_Return_%
+Bank_Return_%               1.000000  ...               0.450368
+Tech_Return_%               0.122813  ...               0.301373
+Energy_Return_%             0.202800  ...               0.561704
+Market_Index_Return_%       0.450368  ...               1.000000
+
+[4 rows x 4 columns]
+Tech return on market: intercept -0.4443370522053314 slope 0.8376215599013034 R2 0.09082590760285147 prediction at +1%: 0.393284507695972
+\nH. TIME SERIES: Tech close and trailing 7-trading-day average.
+Next-trading-day price forecast: 72.83
+\nI. PORTFOLIO COMPARISON: daily rebalanced; initial PKR 500,000.
+  Portfolio  Mean_Return_%  SD_Return_%  Terminal_Value_PKR
+0         A       0.218613     0.958919       606116.029166
+1         B       0.145799     1.166222       566622.861088
+2         C      -0.003360     1.580445       492953.830970
+This is fictional historical data, not a real investment recommendation.
+\n========================================================================\nSCENARIO 5: HOUSEHOLDS\n========================================================================
+A. DATA UNDERSTANDING & CLEANING
+Dimensions: (122, 13)
+Types:\n Household_ID            object
+Monthly_Income           int64
+Family_Size              int64
+Food_Expenses            int64
+Electricity_Bill         int64
+Gas_Bill                 int64
+Housing_Cost             int64
+Education_Expenses       int64
+Transport_Expenses       int64
+Healthcare_Expenses      int64
+Other_Expenses         float64
+Income_Category         object
+Residential_Area        object
+dtype: object
+Missing values:\n Household_ID           0
+Monthly_Income         0
+Family_Size            0
+Food_Expenses          0
+Electricity_Bill       0
+Gas_Bill               0
+Housing_Cost           0
+Education_Expenses     0
+Transport_Expenses     0
+Healthcare_Expenses    0
+Other_Expenses         2
+Income_Category        0
+Residential_Area       0
+dtype: int64
+Category labels:
+  Household_ID: ['H001', 'H002', 'H003', 'H004', 'H005', 'H006', 'H007', 'H008', 'H009', 'H010', 'H011', 'H012', 'H013', 'H014', 'H015', 'H016', 'H017', 'H018', 'H019', 'H020', 'H021', 'H022', 'H023', 'H024', 'H025', 'H026', 'H027', 'H028', 'H029', 'H030', 'H031', 'H032', 'H033', 'H034', 'H035', 'H036', 'H037', 'H038', 'H039', 'H040', 'H041', 'H042', 'H043', 'H044', 'H045', 'H046', 'H047', 'H048', 'H049', 'H050', 'H051', 'H052', 'H053', 'H054', 'H055', 'H056', 'H057', 'H058', 'H059', 'H060', 'H061', 'H062', 'H063', 'H064', 'H065', 'H066', 'H067', 'H068', 'H069', 'H070', 'H071', 'H072', 'H073', 'H074', 'H075', 'H076', 'H077', 'H078', 'H079', 'H080', 'H081', 'H082', 'H083', 'H084', 'H085', 'H086', 'H087', 'H088', 'H089', 'H090', 'H091', 'H092', 'H093', 'H094', 'H095', 'H096', 'H097', 'H098', 'H099', 'H100', 'H101', 'H102', 'H103', 'H104', 'H105', 'H106', 'H107', 'H108', 'H109', 'H110', 'H111', 'H112', 'H113', 'H114', 'H115', 'H116', 'H117', 'H118', 'H119', 'H120']
+  Income_Category: ['High', 'Low', 'Middle']
+  Residential_Area: [' rural ', 'Rural', 'Urban']
+Negative numeric values (review against domain rules):\n Series([], dtype: int64)
+Before/after records: 122 / 120
+Cleaning note: exact duplicates removed; missing values are reported, not silently imputed.
+B. FINANCIAL MEASURES | Worked row 1: {'Total_Expense': 50476.0, 'Savings': 19410.0, 'Savings_Rate_%': 27.77380305068254, 'Per_Capita_Income': 34943.0}
+Required Pearson correlation matrix:\n                 Monthly_Income  Family_Size  Total_Expense   Savings
+Monthly_Income        1.000000    -0.022117       0.888105  0.907297
+Family_Size          -0.022117     1.000000       0.292636 -0.305747
+Total_Expense         0.888105     0.292636       1.000000  0.612502
+Savings               0.907297    -0.305747       0.612502  1.000000
+\nC. DESCRIPTIVE STATISTICS
+                      Savings
+count            1.200000e+02
+mean             2.305692e+04
+median           1.464700e+04
+mode            -3.778400e+04
+min             -3.778400e+04
+max              1.383770e+05
+range            1.761610e+05
+Q1               1.383000e+03
+Q3               4.235650e+04
+IQR              4.097350e+04
+sample_variance  1.193129e+09
+sample_SD        3.454170e+04
+P90              6.609710e+04
+skewness         9.283398e-01
+CV                        NaN
+\nD. EXPLORATORY VISUALIZATION
+Mean savings and deficit proportion by income category:\n                  Mean_Savings  Deficit_Proportion
+Income_Category                                  
+High             74826.590909            0.000000
+Low              -7138.302326            0.604651
+Middle           25956.236364            0.054545
+\nE. ANOMALIES & RANKING
+Five-number summary: -37784.0 1383.0 14647.0 42356.5 138377.0
+1.5*IQR fences: -60077.25 103816.75 | outlier count: 3
+Top 3:\n     Household_ID  Monthly_Income  ...  Savings_Rate_%  Per_Capita_Income
+17          H018          274355  ...       50.437207       91451.666667
+115         H115          247256  ...       54.076342       61814.000000
+90          H090          238398  ...       52.199263      119199.000000
+
+[3 rows x 17 columns]
+Bottom 3:\n     Household_ID  Monthly_Income  ...  Savings_Rate_%  Per_Capita_Income
+117         H117           36029  ...     -104.871076           4503.625
+86          H086           59563  ...      -51.609220           7445.375
+94          H094           39083  ...      -77.417291           4885.375
+
+[3 rows x 17 columns]
+\nF. PROBABILITY & NORMALITY
+Empirical event probability: 0.24166666666666667
+Fitted normal estimate: 0.2522232353340035
+Empirical P90: 66097.10000000008  | Normal-model P90: 67323.88960814284
+Skewness: 0.9283397947534204 (interpret with histogram and Q-Q plot; normal model is an approximation).
+\nG. CORRELATION & REGRESSION
+Pearson correlation:\n                 Monthly_Income  Total_Expense
+Monthly_Income        1.000000       0.888105
+Total_Expense         0.888105       1.000000
+Model: Total_Expense = 31455.0348 + 0.4724*Monthly_Income
+R2: 0.7887309019644848 | prediction at 100000 : 78697.721683105
+\nH. GROUP ANALYSIS: Urban vs Rural; time-series forecast not suitable because records are cross-sectional household observations.
+                  Median_Savings  Mean_Savings_Rate
+Residential_Area                                   
+ rural                   10833.0          14.807069
+Rural                    20954.0          18.721620
+Urban                    12632.0           4.087555
+\nI. WHAT-IF: food +15%, electricity +20%.
+Total savings: 2766831.0 What-if: 1933824.4 Average savings rate: 11.615867568189513 What-if average: 3.3541444018191284 Deficit households: 29 What-if: 42
+Recommendation: prioritize expense support and budgeting guidance for categories with the highest deficit share; compare essential spending with income.
+\nALL FIVE SCENARIOS COMPLETED. See results/figures and results/tables.

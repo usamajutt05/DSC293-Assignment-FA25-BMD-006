@@ -1,0 +1,3 @@
+Student: Usama Sadique
+Registration No.: FA25-BMD-006
+All five DSC293 scenarios are included. The analysis was previously executed successfully; cleaned CSVs, charts, statistical tables and analysis log are included. Run `python run_all.py` to reproduce the outputs.
